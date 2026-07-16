@@ -1,1 +1,24 @@
-:root{--bg:#04070D;--paper:#F4F7FB;--muted:#8A929E;--line:rgba(225,235,248,.11);--red:#9d4438;--serif:Georgia,"Songti SC",serif;--sans:"Helvetica Neue","PingFang SC",Arial,sans-serif}
+:root{
+  --background:#07111F;
+  --surface:#0D1B2A;
+  --surface-light:#14263A;
+  --text:#F4F1EA;
+  --muted:#9AA7B5;
+  --blue:#4B7BFF;
+  --green:#35B88A;
+  --orange:#F08A42;
+  --blue-light:#78A2FF;
+  --green-light:#72E0BC;
+  --orange-light:#FFB06F;
+  --bg-deep:#050A12;
+  --bg-navy:#071522;
+  --bg-teal:#09222A;
+  --bg:var(--background);
+  --paper:var(--text);
+  --text-main:var(--text);
+  --text-muted:var(--muted);
+  --line:rgba(244,241,234,.14);
+  --line-soft:rgba(225,235,248,.13);
+  --serif:"Source Han Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;
+  --sans:"Inter","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}

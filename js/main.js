@@ -8,3 +8,17 @@ function project(){let p=projects.find(x=>x.slug===new URLSearchParams(location.
 function photography(){$('#page-content').innerHTML=`<section class="works"><aside class="sidebar"><span class="eyebrow">PHOTOGRAPHY SERIES</span><p>民宿、商业人像与场景人物。</p></aside><div><h1 class="title">摄影</h1><div class="editorial">${photographySeries.map(s=>`<a class="card" href="#" data-series="${s.slug}"><figure><img src="${s.images[0]}" alt="${s.title}"></figure><h3>${s.title}</h3><span class="meta">${s.images.length} IMAGES</span></a>`).join('')}</div></div></section><div class="viewer"><button class="close">×</button><img><div class="thumbs"></div></div>`;document.querySelectorAll('[data-series]').forEach(a=>a.onclick=e=>{e.preventDefault();openViewer(photographySeries.find(s=>s.slug===a.dataset.series))})}
 function openViewer(s){let n=0,v=$('.viewer'),im=v.querySelector('img'),draw=()=>{im.src=s.images[n];v.querySelector('.thumbs').innerHTML=s.images.map((x,i)=>`<img data-i="${i}" src="${x}">`).join('')};v.classList.add('open');draw();v.querySelector('.close').onclick=()=>v.classList.remove('open');v.querySelector('.thumbs').onclick=e=>{if(e.target.dataset.i){n=+e.target.dataset.i;draw()}};document.onkeydown=e=>{if(e.key==='Escape')v.classList.remove('open');if(e.key==='ArrowRight'){n=(n+1)%s.images.length;draw()}if(e.key==='ArrowLeft'){n=(n+s.images.length-1)%s.images.length;draw()}}}
 function about(){$('#page-content').innerHTML=`<section class="section"><span class="eyebrow">ABOUT</span><h1 class="title">${profile.name}</h1><div class="aboutgrid section"><p class="aboutcopy">${profile.introduction}</p><div class="facts"><p><b>SKILLS</b>${profile.skills.join(' / ')}</p><p><b>TOOLS</b>${profile.tools.join(' / ')}</p></div></div><div class="timeline">${profile.experience.map(x=>`<div><span class="meta">${x.period}</span><span><b>${x.role}</b><br>${x.organization}<br><small>${x.detail}</small></span></div>`).join('')}</div><div class="section"><span class="eyebrow">AWARDS & RESULTS</span>${profile.awards.map(x=>`<p>${x}</p>`).join('')}</div></section>`}function contact(){$('#page-content').innerHTML=`<section class="closing"><span class="eyebrow">CONTACT</span><h2>${profile.contactMessage}</h2><p>如有项目合作、设计委托或作品沟通，欢迎通过已确认的渠道联系。本站不展示未经确认的私人联系方式。</p><a class="button" href="works.html">返回作品</a></section>`}function observe(){let o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.style.opacity=1}),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>o.observe(e))}
+(() => {
+  const loadTravelEnhancements = () => {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet'; stylesheet.href = 'css/portfolio.css'; document.head.append(stylesheet);
+    const script = document.createElement('script');
+    script.src = 'js/portfolio.js';
+    script.onload = () => {
+      const render = { home, about, photography }[document.body.dataset.page];
+      if (render) { render(); observe(); }
+    };
+    document.head.append(script);
+  };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(loadTravelEnhancements, 0));
+})();
