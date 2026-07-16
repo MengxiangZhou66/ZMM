@@ -1,0 +1,12 @@
+# Local dependencies and editor settings
+node_modules/
+.vscode/
+
+# Original source material: keep local and never publish it
+zmm/
+*.pdf
+
+# Local caches and temporary extraction output
+.cache/
+tmp/
+*.log
